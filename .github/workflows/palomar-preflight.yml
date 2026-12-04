@@ -1,0 +1,23 @@
+# Runs Palomar's mechanical verification on this commit.
+name: Palomar preflight
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "part-2/lean/**"
+      - "LICENSE"
+      - ".github/workflows/palomar-preflight.yml"
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"part-2/lean","comparator_config_path":"part-2/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
